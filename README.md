@@ -1,4 +1,4 @@
-# Burrito Barrio: crew orders
+# Buddy-Rito: crew orders
 
 Group ordering with capacity-limited pickup slots, a shared counter queue, and an AI end-of-day brief.
 
@@ -16,7 +16,7 @@ npm test
 | Crew lead | **Continue with Google** (Supabase). First sign-in creates their account. Any Google email except the owner's becomes a crew lead. |
 | Crew member | No account. Opens the share link, or types the 6-letter code on the front page. |
 | Owner (only one) | `aidenreyes27@berkeley.edu`, **Continue with Google** only. Change it in `server/config.js` (`OWNER_EMAIL`). |
-| Counter tablet | Password form: `counter@burritobarrio.com` |
+| Counter tablet | Password form: `counter@buddyrito.com` |
 
 The counter password is `barrio-demo-2026` unless you set `STAFF_PASSWORD` in `.env`. Five wrong passwords lock that email for 10 minutes.
 

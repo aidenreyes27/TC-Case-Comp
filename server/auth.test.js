@@ -18,19 +18,19 @@ const fakeSupabase = (user, ok = true) => async (url, opts) => {
 const TOKEN = 'x'.repeat(40);
 
 test('counter signs in with password and gets a working session', () => {
-  const s = signIn({ email: 'Counter@BurritoBarrio.com', password: 'test-password-1' });
+  const s = signIn({ email: 'Counter@BuddyRito.com', password: 'test-password-1' });
   assert.equal(s.user.role, 'staff');
   assert.equal(s.user.passwordHash, undefined);
-  assert.equal(userFromToken(s.token).email, 'counter@burritobarrio.com');
+  assert.equal(userFromToken(s.token).email, 'counter@buddyrito.com');
   signOut(s.token);
   assert.equal(userFromToken(s.token), null);
 });
 
 test('wrong password gets one generic message, then a lockout', () => {
   for (let i = 0; i < 5; i++) {
-    assert.throws(() => signIn({ email: 'other@burritobarrio.com', password: 'nope' }), /incorrect/);
+    assert.throws(() => signIn({ email: 'other@buddyrito.com', password: 'nope' }), /incorrect/);
   }
-  assert.throws(() => signIn({ email: 'other@burritobarrio.com', password: 'test-password-1' }), /Too many attempts/);
+  assert.throws(() => signIn({ email: 'other@buddyrito.com', password: 'test-password-1' }), /Too many attempts/);
 });
 
 test('the owner has no password; the form points them to Google', () => {
@@ -52,7 +52,7 @@ test('crew leads cannot use the staff password form', () => {
 
 test('bad Supabase token or staff email is rejected', async () => {
   await assert.rejects(signInWithSupabase({ accessToken: TOKEN }, fakeSupabase({}, false)), /expired/);
-  await assert.rejects(signInWithSupabase({ accessToken: TOKEN }, fakeSupabase({ id: 'x', email: 'counter@burritobarrio.com' })), /counter account/);
+  await assert.rejects(signInWithSupabase({ accessToken: TOKEN }, fakeSupabase({ id: 'x', email: 'counter@buddyrito.com' })), /counter account/);
 });
 
 test('only aidenreyes27@berkeley.edu is an owner, and can use Google', async () => {

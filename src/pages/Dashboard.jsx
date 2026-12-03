@@ -2,13 +2,14 @@ import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { STATUS } from './LeadHome.jsx';
 import InviteQR from '../components/InviteQR.jsx';
+import Wordmark from '../components/Wordmark.jsx';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, LineChart, Line, Legend, CartesianGrid } from 'recharts';
 import Shell from '../components/Shell.jsx';
 import { api } from '../api.js';
 import { usePoll, syncClock } from '../lib/hooks.js';
 import { money, pct, slotLabel, time } from '../lib/format.js';
 
-const C = { ink: '#16302B', marigold: '#E9A21B', chile: '#C23B22', nopal: '#3F8F4E', pacific: '#2D6A8A', line: '#D3DAD2' };
+const C = { ink: '#173A52', marigold: '#F5B82E', chile: '#C9432B', nopal: '#2E8540', pacific: '#187A90', line: '#EADDC5' };
 
 const TABS = [['today', 'Today'], ['simulator', 'Simulator']];
 
@@ -21,7 +22,7 @@ export default function Dashboard() {
     <Shell wide>
       <div className="flex flex-wrap items-end gap-4">
         <div className="mr-auto">
-          <h1 className="text-4xl font-extrabold">{tab === 'today' ? 'Today at Burrito Barrio' : 'Pen and paper vs. our app'}</h1>
+          <h1 className="text-4xl font-extrabold">{tab === 'today' ? <>Today at <Wordmark /></> : 'Pen and paper vs. our app'}</h1>
           <p className="text-ink/60">{tab === 'today' ? `Live numbers update every few seconds${live ? `, as of ${time(live.asOf)}` : ''}.` : 'Replay a random lunch day through both systems with the same customers and cooks.'}</p>
         </div>
         <div className="flex flex-wrap items-center gap-3">

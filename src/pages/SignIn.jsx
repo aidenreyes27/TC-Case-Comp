@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Mark from '../components/Mark.jsx';
+import Wordmark from '../components/Wordmark.jsx';
 import GoogleButton from '../components/GoogleButton.jsx';
 import { api, setSession } from '../api.js';
 import { supabase, signInWithGoogle } from '../lib/supabase.js';
@@ -19,13 +20,13 @@ export default function SignIn() {
   return (
     <div className="grid min-h-screen lg:grid-cols-[1.1fr_1fr]">
       <section className="relative flex flex-col justify-between overflow-hidden bg-ink px-6 py-6 text-paper sm:p-8 lg:p-14">
-        <div className="flex items-center gap-3"><Mark size={36} /><span className="font-display text-xl font-extrabold sm:text-2xl">Burrito Barrio</span></div>
-        <div className="max-w-xl pt-6 sm:py-16">
+        <div className="flex items-center gap-3 lg:hidden"><Mark size={44} /><Wordmark className="text-xl sm:text-2xl" /></div>
+        <img src="/logo.png" alt="Buddy-Rito, Oceanside" className="hidden w-full max-w-[19rem] drop-shadow-xl lg:block" />
+        <div className="max-w-xl pt-6 sm:py-10">
           <h1 className="font-display text-4xl font-extrabold leading-[0.95] sm:text-7xl">Lunch for the whole crew, ready when you pull up.</h1>
           <p className="mt-3 max-w-md text-paper/75 sm:mt-6 sm:text-lg">Book a pickup time the kitchen can actually hit, send one link to your crew, and everyone picks their own burrito.</p>
         </div>
         <p className="hidden text-sm text-paper/50 sm:block">Oceanside, CA · California, Carne Asada, Carnitas</p>
-        <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 hidden h-80 w-80 rounded-full border-[28px] border-marigold/25 sm:block" />
       </section>
 
       <section className="flex items-start justify-center p-5 sm:items-center sm:p-10">
@@ -95,7 +96,7 @@ function StaffSignIn({ next }) {
       </button>
       {open && (
         <form className="mt-4 space-y-3" onSubmit={submit} noValidate>
-          <div><label className="label" htmlFor="se">Email</label><input id="se" className="field" type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="username" placeholder="counter@burritobarrio.com" /></div>
+          <div><label className="label" htmlFor="se">Email</label><input id="se" className="field" type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="username" placeholder="counter@buddyrito.com" /></div>
           <div>
             <label className="label" htmlFor="sp">Password</label>
             <div className="relative">

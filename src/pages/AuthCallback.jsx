@@ -32,7 +32,7 @@ export default function AuthCallback() {
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-4 p-6 text-center">
-      <Mark size={48} />
+      <Mark size={96} big />
       {error ? (
         <>
           <p className="font-display text-2xl font-bold">{error}</p>

@@ -5,7 +5,7 @@
 import { MENU, SETTINGS } from './config.js';
 import { HttpError } from './store.js';
 
-const SYSTEM = `You write the end-of-day brief for Burrito Barrio, a small, authentic taqueria in Oceanside, CA.
+const SYSTEM = `You write the end-of-day brief for Buddy-Rito (formerly Burrito Barrio), a small, authentic taqueria in Oceanside, CA.
 Readers: owners Alden (cares about food quality and identity) and Andrew (cares about operations and growth), and investors Ayush and Krish (care about sales and profitability).
 The shop uses a group-ordering app with capacity-limited pickup slots. The core goal is group orders ready on time (target 85%+) and lunch on time (target 90%+).
 

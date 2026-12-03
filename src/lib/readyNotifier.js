@@ -56,12 +56,12 @@ export function useReadyNotifier(enabled) {
 
 async function announce(o, setBanner) {
   const title = `${o.groupName} is ready`;
-  const body = `${o.burritos} burritos are ready for pickup at Burrito Barrio.`;
+  const body = `${o.burritos} burritos are ready for pickup at Buddy-Rito.`;
   const url = `/g/${o.code}`;
   if (notificationsSupported() && Notification.permission === 'granted') {
     try {
       const reg = swReg ?? (await navigator.serviceWorker?.getRegistration());
-      if (reg) await reg.showNotification(title, { body, tag: o.id, data: { url }, icon: '/favicon.svg', vibrate: [200, 100, 200] });
+      if (reg) await reg.showNotification(title, { body, tag: o.id, data: { url }, icon: '/logo-small.png', vibrate: [200, 100, 200] });
       else {
         const n = new Notification(title, { body, tag: o.id });
         n.onclick = () => { window.focus(); window.location.assign(url); n.close(); };
@@ -76,7 +76,7 @@ async function announce(o, setBanner) {
 
 let flashing = null;
 function flashTitle(text) {
-  const original = document.title.startsWith('Ready:') ? 'Burrito Barrio · Crew orders' : document.title;
+  const original = document.title.startsWith('Ready:') ? 'Buddy-Rito · Crew orders' : document.title;
   clearInterval(flashing);
   let on = false;
   flashing = setInterval(() => { on = !on; document.title = on ? `Ready: ${text}` : original; }, 1000);

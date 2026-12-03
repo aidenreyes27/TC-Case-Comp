@@ -13,7 +13,7 @@ const fail = (status, msg) => { throw new HttpError(status, msg); };
 
 export const USERS = [
   { id: 'u-owner', name: 'Aiden Reyes', role: 'owner', email: OWNER_EMAIL },
-  { id: 'u-counter', name: 'Counter tablet', role: 'staff', email: 'counter@burritobarrio.com' },
+  { id: 'u-counter', name: 'Counter tablet', role: 'staff', email: 'counter@buddyrito.com' },
 ];
 
 export const db = {

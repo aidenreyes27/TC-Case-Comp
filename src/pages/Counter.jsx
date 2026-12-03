@@ -88,7 +88,7 @@ export default function Counter() {
           <button key={k} className="btn-ghost px-3 py-1.5 text-sm" onClick={() => rush(k)}>{l}</button>
         ))}
         <label className="ml-auto flex cursor-pointer items-center gap-2 font-bold">
-          <input type="checkbox" className="h-5 w-5 accent-[#3F8F4E]" checked={autoCook ?? !!q?.autoCook}
+          <input type="checkbox" className="h-5 w-5 accent-[#2E8540]" checked={autoCook ?? !!q?.autoCook}
             onChange={(e) => { const on = e.target.checked; setAutoCook(on); act(async () => { await api.post('/kitchen/auto-cook', { on }); }).finally(() => setAutoCook(null)); }} />
           Auto-cook (simulate the cooks)
         </label>
@@ -184,7 +184,7 @@ function WalkIn({ menu, onDone, onError }) {
             <div className="flex-1"><p className="font-bold">{m.name}</p><p className="text-sm text-paper/60">${m.price.toFixed(2)}</p></div>
             <button className="h-11 w-11 rounded-lg bg-white/10 text-2xl font-bold hover:bg-white/20" onClick={() => bump(m.id, -1)} aria-label={`One fewer ${m.name}`}>−</button>
             <span className="w-7 text-center font-display text-2xl font-bold">{counts[m.id] ?? 0}</span>
-            <button className="h-11 w-11 rounded-lg bg-marigold text-2xl font-bold text-ink hover:bg-[#d8920c]" onClick={() => bump(m.id, 1)} aria-label={`One more ${m.name}`}>+</button>
+            <button className="h-11 w-11 rounded-lg bg-marigold text-2xl font-bold text-ink hover:bg-[#E8A615]" onClick={() => bump(m.id, 1)} aria-label={`One more ${m.name}`}>+</button>
           </div>
         ))}
       </div>

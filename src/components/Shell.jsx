@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router-dom';
 import Mark from './Mark.jsx';
+import Wordmark from './Wordmark.jsx';
 import { getUser, signOut } from '../api.js';
 import { useDemoNow } from '../lib/hooks.js';
 import { time } from '../lib/format.js';
@@ -17,11 +18,11 @@ export default function Shell({ children, wide = false }) {
   const { banner, dismiss } = useReadyNotifier(['lead', 'owner'].includes(user?.role));
   return (
     <div className="min-h-screen">
-      <header className="sticky top-0 z-20 border-b border-line bg-paper/90 backdrop-blur">
+      <header className="sticky top-0 z-20 border-b-[3px] border-chile/80 bg-paper/90 backdrop-blur">
         <div className={`mx-auto flex items-center gap-3 px-4 py-3 ${wide ? 'max-w-[1400px]' : 'max-w-5xl'}`}>
-          <NavLink to="/" className="flex shrink-0 items-center gap-2" aria-label="Burrito Barrio home">
-            <Mark />
-            <span className="whitespace-nowrap font-display text-lg font-extrabold tracking-tight sm:text-xl">Burrito Barrio</span>
+          <NavLink to="/" className="flex shrink-0 items-center gap-2" aria-label="Buddy-Rito home">
+            <Mark size={42} />
+            <Wordmark className="text-lg sm:text-xl" />
           </NavLink>
           <nav className="ml-2 hidden gap-1 sm:flex">
             {(NAV[user?.role] ?? []).map(([to, label]) => (

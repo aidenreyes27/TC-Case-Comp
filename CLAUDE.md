@@ -1,4 +1,4 @@
-# Burrito Barrio crew ordering (PBL TC case, Sprint 3)
+# Buddy-Rito crew ordering (PBL TC case, Sprint 3)
 
 ## What this is
 A web app that lets crew leads (construction crews, Camp Pendleton units, offices, MiraCosta students) book a group burrito order for a pickup time the kitchen has capacity for. Members add their own burrito via a share link. The counter tablet shows one queue (group + walk-in) sorted by the latest time each order can start and still be on time. Owners see on-time rates, kitchen load, a pen-and-paper vs. app simulator, and an AI end-of-day brief.
